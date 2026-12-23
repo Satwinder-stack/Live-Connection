@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "session",
+  "description": "Controller session windows (label session-<id>). App commands come from the session-window set in permissions/windows.toml.",
+  "windows": ["session-*"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-theme",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-close",
+    "session-window"
+  ]
+}

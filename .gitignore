@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/schemas/
+*.log
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Signing keys never go into the repository
+*.key
+*.key.pub.bak
+*.p12
+.env

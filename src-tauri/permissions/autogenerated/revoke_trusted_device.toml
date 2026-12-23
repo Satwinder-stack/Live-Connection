@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-revoke-trusted-device"
+description = "Enables the revoke_trusted_device command without any pre-configured scope."
+commands.allow = ["revoke_trusted_device"]
+
+[[permission]]
+identifier = "deny-revoke-trusted-device"
+description = "Denies the revoke_trusted_device command without any pre-configured scope."
+commands.deny = ["revoke_trusted_device"]

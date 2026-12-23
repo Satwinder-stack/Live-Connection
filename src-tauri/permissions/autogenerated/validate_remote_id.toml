@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-validate-remote-id"
+description = "Enables the validate_remote_id command without any pre-configured scope."
+commands.allow = ["validate_remote_id"]
+
+[[permission]]
+identifier = "deny-validate-remote-id"
+description = "Denies the validate_remote_id command without any pre-configured scope."
+commands.deny = ["validate_remote_id"]

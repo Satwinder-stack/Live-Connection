@@ -1,0 +1,12 @@
+[package]
+name = "opendesk-macagent"
+description = "macOS per-user LaunchAgent that keeps Connected running after login (unattended access)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tracing.workspace = true

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-tailnet-status"
+description = "Enables the get_tailnet_status command without any pre-configured scope."
+commands.allow = ["get_tailnet_status"]
+
+[[permission]]
+identifier = "deny-get-tailnet-status"
+description = "Denies the get_tailnet_status command without any pre-configured scope."
+commands.deny = ["get_tailnet_status"]

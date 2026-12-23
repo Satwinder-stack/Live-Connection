@@ -1,0 +1,15 @@
+[package]
+name = "opendesk-netsim"
+description = "Phase 6 network testing: a UDP proxy that adds latency, jitter, loss, reordering and a bandwidth cap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+tokio = { version = "1", features = ["net", "time", "rt-multi-thread", "macros", "sync", "signal"] }
+
+[[bin]]
+name = "netsim"
+path = "src/main.rs"

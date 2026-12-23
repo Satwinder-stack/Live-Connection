@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-send-ctrl-alt-del"
+description = "Enables the send_ctrl_alt_del command without any pre-configured scope."
+commands.allow = ["send_ctrl_alt_del"]
+
+[[permission]]
+identifier = "deny-send-ctrl-alt-del"
+description = "Denies the send_ctrl_alt_del command without any pre-configured scope."
+commands.deny = ["send_ctrl_alt_del"]

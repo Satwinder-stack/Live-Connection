@@ -1,0 +1,58 @@
+[package]
+name = "opendesk"
+description = "Connected remote desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "opendesk_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+opendesk-core.workspace = true
+opendesk-capture = { path = "../crates/capture" }
+opendesk-clipboard = { path = "../crates/clipboard" }
+opendesk-audio = { path = "../crates/audio" }
+opendesk-keyhook = { path = "../crates/keyhook" }
+opendesk-filetransfer = { path = "../crates/filetransfer" }
+opendesk-access = { path = "../crates/access" }
+opendesk-notify = { path = "../crates/notify" }
+hex = "0.4"
+zeroize = "1"
+opendesk-input = { path = "../crates/input" }
+opendesk-proto = { path = "../crates/proto" }
+opendesk-tailnet = { path = "../crates/tailnet" }
+opendesk-transport = { path = "../crates/transport" }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-single-instance = "2"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+tokio = { version = "1", features = ["sync", "time", "macros", "rt"] }
+
+# Being controlled (host side) encodes video: Windows and macOS.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+opendesk-codec = { path = "../crates/codec" }
+
+[target.'cfg(windows)'.dependencies]
+# The optional unattended-access service: status, and the elevated install/remove.
+opendesk-service = { path = "../crates/service" }
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+opendesk-keychain = { path = "../crates/keychain" }

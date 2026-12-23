@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-cmd-as-ctrl"
+description = "Enables the set_cmd_as_ctrl command without any pre-configured scope."
+commands.allow = ["set_cmd_as_ctrl"]
+
+[[permission]]
+identifier = "deny-set-cmd-as-ctrl"
+description = "Denies the set_cmd_as_ctrl command without any pre-configured scope."
+commands.deny = ["set_cmd_as_ctrl"]

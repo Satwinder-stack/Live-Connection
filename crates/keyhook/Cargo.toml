@@ -1,0 +1,29 @@
+[package]
+name = "opendesk-keyhook"
+description = "Keyboard hook that sends system shortcuts (Win, Alt+Tab; Cmd+Tab on macOS...) to the remote PC"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Same version crates/input uses.
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+# Only to check that every produced code is one the host can inject (read-only use).
+opendesk-input = { path = "../input" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# A CGEventTap on its own run-loop thread. Pure Rust bindings, no Objective-C runtime needed.
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFRunLoop", "CFMachPort", "CFDate"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGEvent", "CGEventTypes", "CGEventSource"] }

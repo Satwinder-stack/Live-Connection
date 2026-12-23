@@ -1,0 +1,22 @@
+[package]
+name = "opendesk-bench"
+description = "Phase 6 performance: synthetic frames (optionally downscaled) → H.264 encoder → QUIC over loopback (optionally through netsim)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "opendesk-bench"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+opendesk-codec = { path = "../codec" }
+opendesk-capture = { path = "../capture" }
+opendesk-transport = { path = "../transport" }
+opendesk-proto = { path = "../proto" }
+opendesk-netsim = { path = "../netsim" }
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring", "log"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }

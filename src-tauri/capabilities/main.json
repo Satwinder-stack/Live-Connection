@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window. App commands come from the main-window set in permissions/windows.toml.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-theme",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "main-window"
+  ]
+}

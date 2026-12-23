@@ -1,0 +1,49 @@
+[package]
+name = "opendesk-service"
+version = "0.1.0"
+edition = "2024"
+description = "Connected Unattended Access: an opt-in Windows service that starts the Connected app in the signed-in user's session"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "connected-service"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+opendesk-input = { path = "../input" }
+opendesk-proto = { path = "../proto" }
+
+[target.'cfg(windows)'.dependencies]
+opendesk-core.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
+opendesk-machinekey = { path = "../machinekey" }
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.101"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Services",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+    "Win32_System_Environment",
+    "Win32_System_Pipes",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_System_StationsAndDesktops",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_HiDpi",
+]

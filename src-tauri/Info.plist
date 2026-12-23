@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- macOS 15+ asks before an app talks to devices on the local network (LAN discovery
+	     and direct connections). This is the text shown in that prompt. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connected finds and connects to your other computers on this network.</string>
+</dict>
+</plist>

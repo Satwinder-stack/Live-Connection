@@ -1,0 +1,29 @@
+[package]
+name = "opendesk-capture"
+description = "Screen capture (Windows Graphics Capture, macOS ScreenCaptureKit)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tracing.workspace = true
+windows-capture = "2"
+# Monitor position, primary flag and DPI (windows-capture's Monitor has no position).
+# Same version as crates/input.
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_HiDpi"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# ScreenCaptureKit (macOS 12.3+) through pure-Rust bindings.
+tracing.workspace = true
+objc2 = "0.6"
+block2 = "0.6"
+dispatch2 = "0.3"
+objc2-foundation = "0.3"
+objc2-screen-capture-kit = "0.3"
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-foundation = "0.3"

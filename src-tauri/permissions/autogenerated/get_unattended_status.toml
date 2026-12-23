@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-unattended-status"
+description = "Enables the get_unattended_status command without any pre-configured scope."
+commands.allow = ["get_unattended_status"]
+
+[[permission]]
+identifier = "deny-get-unattended-status"
+description = "Denies the get_unattended_status command without any pre-configured scope."
+commands.deny = ["get_unattended_status"]

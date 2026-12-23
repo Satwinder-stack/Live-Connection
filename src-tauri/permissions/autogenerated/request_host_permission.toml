@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-request-host-permission"
+description = "Enables the request_host_permission command without any pre-configured scope."
+commands.allow = ["request_host_permission"]
+
+[[permission]]
+identifier = "deny-request-host-permission"
+description = "Denies the request_host_permission command without any pre-configured scope."
+commands.deny = ["request_host_permission"]

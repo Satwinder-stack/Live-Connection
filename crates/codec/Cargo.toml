@@ -1,0 +1,27 @@
+[package]
+name = "opendesk-codec"
+description = "Video encoding: BGRA to I420 conversion and H.264 (Media Foundation hardware/software, openh264)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+openh264 = "0.9"
+# Same version openh264 uses; only for the raw SetOption types (runtime bitrate changes).
+openh264-sys2 = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+# Same version crates/input uses. Media Foundation only: no GPU vendor SDKs.
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
+
+[dev-dependencies]
+# Only for the ignored real-screen benchmark.
+opendesk-capture = { path = "../capture" }

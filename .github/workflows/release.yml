@@ -1,0 +1,77 @@
+# Builds the Connected installers (Windows NSIS, macOS .dmg/.app for Apple Silicon and Intel) and
+# publishes one draft GitHub Release with latest.json, which the in-app updater reads.
+# Runs when a tag like v0.2.0 is pushed. Setup: see docs/releasing.md.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            # Builds connected-service.exe and ships it next to Connected.exe (see the file).
+            args: "--config src-tauri/tauri.installer.windows.json"
+          - os: macos-latest
+            args: "--target aarch64-apple-darwin"
+            rust_target: aarch64-apple-darwin
+          - os: macos-latest
+            args: "--target x86_64-apple-darwin"
+            rust_target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.rust_target }}
+
+      - run: npm ci
+
+      - name: Test
+        if: matrix.rust_target != 'x86_64-apple-darwin'
+        run: |
+          cargo test --workspace
+          cargo clippy --workspace --all-targets -- -D warnings
+          npm run typecheck
+
+      - name: Build and publish
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # macOS signing and notarization: optional. Without these secrets the app is ad-hoc
+          # signed ("-"), which is free: Gatekeeper asks once with "Open Anyway" (docs/macos.md).
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY || '-' }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Connected ${{ github.ref_name }}
+          releaseBody: See the commit history for changes.
+          releaseDraft: true
+          prerelease: false
+          # Updater artifacts (.sig files + latest.json) only in CI, so local builds need no key.
+          args: '${{ matrix.args }} --config {"bundle":{"createUpdaterArtifacts":true}}'
+          includeUpdaterJson: true

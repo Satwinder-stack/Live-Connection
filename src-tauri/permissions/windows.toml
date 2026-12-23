@@ -1,0 +1,84 @@
+# What each kind of window may call. Referenced by capabilities/*.json.
+# Every window loads settings (theme) on start, so all sets include allow-get-settings.
+
+[[set]]
+identifier = "main-window"
+description = "The main window: everything, including approving requests and changing settings."
+permissions = [
+  "allow-get-identity",
+  "allow-get-network-status",
+  "allow-get-tailnet-status",
+  "allow-get-app-info",
+  "allow-validate-remote-id",
+  "allow-list-devices",
+  "allow-add-device",
+  "allow-rename-device",
+  "allow-set-device-favorite",
+  "allow-remove-device",
+  "allow-list-history",
+  "allow-remove-history-entry",
+  "allow-clear-history",
+  "allow-get-settings",
+  "allow-update-settings",
+  "allow-connect-remote",
+  "allow-cancel-connect",
+  "allow-forget-device-key",
+  "allow-list-sessions",
+  "allow-get-session",
+  "allow-end-session",
+  "allow-focus-session",
+  "allow-list-requests",
+  "allow-respond-request",
+  "allow-set-session-permissions",
+  "allow-cancel-transfer",
+  "allow-get-unattended-status",
+  "allow-set-unattended-password",
+  "allow-clear-unattended-password",
+  "allow-set-unattended-enabled",
+  "allow-set-unattended-permissions",
+  "allow-revoke-trusted-device",
+  "allow-get-update-status",
+  "allow-check-for-update",
+  "allow-install-update",
+  "allow-get-host-permissions",
+  "allow-request-host-permission",
+  "allow-get-service-status",
+  "allow-install-service",
+  "allow-restart-as-admin",
+  "allow-set-elevated-input",
+  "allow-uninstall-service",
+]
+
+[[set]]
+identifier = "session-window"
+description = "A controller's session viewer: its own video, input and screen choice only. It shows a remote computer, so it gets nothing that approves, configures or trusts."
+permissions = [
+  "allow-get-app-info",
+  "allow-get-settings",
+  "allow-get-session",
+  "allow-get-session-end-reason",
+  "allow-end-session",
+  "allow-attach-video",
+  "allow-request-keyframe",
+  "allow-send-input",
+  "allow-select-monitor",
+  "allow-set-audio-muted",
+  "allow-set-system-keys",
+  "allow-set-cmd-as-ctrl",
+  "allow-send-ctrl-alt-del",
+  "allow-request-system-keys-permission",
+  "allow-send-files",
+  "allow-set-quality",
+  "allow-cancel-transfer",
+]
+
+[[set]]
+identifier = "indicator-window"
+description = "The host's 'being controlled' bar: list sessions, change their permissions, disconnect."
+permissions = [
+  "allow-get-settings",
+  "allow-list-sessions",
+  "allow-set-session-permissions",
+  "allow-end-session",
+  "allow-cancel-transfer",
+]

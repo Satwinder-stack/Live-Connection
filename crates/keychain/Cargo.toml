@@ -1,0 +1,21 @@
+[package]
+name = "opendesk-keychain"
+description = "macOS Keychain storage for Connected secrets (implements opendesk-core's SecretStore)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# The SecretStore impl. Without it the crate has no C-compiled dependencies, so the macOS code
+# can be type-checked from Windows: cargo check -p opendesk-keychain --target aarch64-apple-darwin --no-default-features
+default = ["core"]
+core = ["dep:opendesk-core"]
+
+[dependencies]
+opendesk-core = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+security-framework-sys = "2.17"
+core-foundation = "0.10"
